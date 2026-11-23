@@ -24,8 +24,9 @@ class PublicServiceController extends Controller
     {
         abort_unless($service->is_active, 404);
         session(['selected_service' => $service->id]);
+
         return Auth::check()
             ? redirect()->route('orders.create')
-            : redirect()->route('login')->with('error', 'Silakan login untuk memesan.');
+            : redirect()->route('login')->with('error', 'Silakan login untuk memesan layanan.');
     }
 }
