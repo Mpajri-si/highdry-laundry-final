@@ -4,11 +4,6 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-<<<<<<< HEAD
-    "content-hash": "cda2add6397422fb1a2eb5b9207f1575",
-    "packages": [
-        {
-=======
     "content-hash": "d991a820548f3cef2656075dc1939003",
     "packages": [
         {
@@ -89,7 +84,6 @@
             "time": "2026-02-21T08:51:10+00:00"
         },
         {
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
             "name": "brick/math",
             "version": "1.0.0",
             "source": {
@@ -464,8 +458,6 @@
             "time": "2026-10-01T06:59:29+00:00"
         },
         {
-<<<<<<< HEAD
-=======
             "name": "dompdf/dompdf",
             "version": "v3.1.6",
             "source": {
@@ -621,7 +613,6 @@
             "time": "2026-01-02T16:01:13+00:00"
         },
         {
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
             "name": "dragonmantank/cron-expression",
             "version": "v3.6.1",
             "source": {
@@ -2280,8 +2271,6 @@
             "time": "2026-11-04T12:45:07+00:00"
         },
         {
-<<<<<<< HEAD
-=======
             "name": "masterminds/html5",
             "version": "2.12.0",
             "source": {
@@ -2350,7 +2339,6 @@
             "time": "2026-10-25T08:57:58+00:00"
         },
         {
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
             "name": "monolog/monolog",
             "version": "3.12.1",
             "source": {
@@ -3584,8 +3572,6 @@
             "time": "2026-09-16T11:39:30+00:00"
         },
         {
-<<<<<<< HEAD
-=======
             "name": "sabberworm/php-css-parser",
             "version": "v9.5.0",
             "source": {
@@ -3664,7 +3650,6 @@
             "time": "2026-09-20T15:02:00+00:00"
         },
         {
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
             "name": "symfony/clock",
             "version": "v8.1.9",
             "source": {

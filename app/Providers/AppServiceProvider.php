@@ -19,10 +19,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-<<<<<<< HEAD
-        //
-=======
         \Illuminate\Pagination\Paginator::useBootstrapFive();
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
     }
 }

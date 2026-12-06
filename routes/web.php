@@ -1,11 +1,5 @@
 <?php
 
-<<<<<<< HEAD
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-=======
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
@@ -55,5 +49,4 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::patch('/pesanan/{order}/status', [Admin\OrderController::class, 'updateStatus'])->name('orders.status');
     Route::resource('pelanggan', Admin\CustomerController::class)->parameters(['pelanggan' => 'customer'])->names('customers')->except(['create', 'store']);
     Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
->>>>>>> 50fc6370342a2074ef0415a24af7e154cb59a969
 });
