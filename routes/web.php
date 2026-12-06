@@ -32,6 +32,7 @@ Route::middleware(['auth', 'role:pelanggan'])->group(function () {
     Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('/pesanan/{order}/batal', [OrderController::class, 'cancel'])->name('orders.cancel');
     Route::get('/pesanan/{order}/nota', [OrderController::class, 'receipt'])->name('orders.receipt');
+    Route::post('/promo/cek', [OrderController::class, 'checkPromo'])->name('promo.check');
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profil/password', [ProfileController::class, 'password'])->name('profile.password');
