@@ -141,4 +141,4 @@ el('applyPromo').addEventListener('click', async () => {
 document.querySelectorAll('input[name=delivery_method]').forEach(r => r.addEventListener('change', toggleAddress));
 recalc(); toggleAddress();
 </script>
-@endpush
+@endpush 
