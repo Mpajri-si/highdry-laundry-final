@@ -9,15 +9,19 @@ use Illuminate\Support\Facades\Storage;
 
 class ServiceController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $services = Service::latest()->paginate(10);
+        $services = Service::when($request->q, fn ($q, $v) => $q->where('name', 'like', "%{$v}%"))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
         return view('admin.services.index', compact('services'));
     }
 
     public function create()
     {
-        return view('admin.services.create');
+        return view('admin.services.form', ['service' => new Service()]);
     }
 
     public function store(Request $request)
@@ -39,12 +43,18 @@ class ServiceController extends Controller
         $data['is_active'] = $request->boolean('is_active');
 
         Service::create($data);
+
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil ditambahkan.');
+    }
+
+    public function show(Service $service)
+    {
+        return redirect()->route('admin.services.edit', $service);
     }
 
     public function edit(Service $service)
     {
-        return view('admin.services.edit', compact('service'));
+        return view('admin.services.form', compact('service'));
     }
 
     public function update(Request $request, Service $service)
@@ -61,12 +71,15 @@ class ServiceController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($service->image) Storage::disk('public')->delete($service->image);
+            if ($service->image) {
+                Storage::disk('public')->delete($service->image);
+            }
             $data['image'] = $request->file('image')->store('services', 'public');
         }
         $data['is_active'] = $request->boolean('is_active');
 
         $service->update($data);
+
         return redirect()->route('admin.services.index')->with('success', 'Layanan berhasil diperbarui.');
     }
 
@@ -75,8 +88,11 @@ class ServiceController extends Controller
         if ($service->orderItems()->exists()) {
             return back()->with('error', 'Layanan sudah dipakai pesanan, nonaktifkan saja.');
         }
-        if ($service->image) Storage::disk('public')->delete($service->image);
+        if ($service->image) {
+            Storage::disk('public')->delete($service->image);
+        }
         $service->delete();
+
         return back()->with('success', 'Layanan dihapus.');
     }
 }

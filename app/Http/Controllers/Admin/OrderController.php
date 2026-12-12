@@ -12,10 +12,17 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        $orders = Order::with(['customer', 'payment'])
-            ->latest()
+        $orders = Order::with(['customer', 'items.service', 'payment'])
             ->when($request->status, fn ($q, $v) => $q->where('status', $v))
-            ->when($request->q, fn ($q, $v) => $q->where('order_number', 'like', "%{$v}%"))
+            ->when($request->from, fn ($q, $v) => $q->whereDate('created_at', '>=', $v))
+            ->when($request->to, fn ($q, $v) => $q->whereDate('created_at', '<=', $v))
+            ->when($request->q, function ($q, $v) {
+                $q->where(function ($w) use ($v) {
+                    $w->where('order_number', 'like', "%{$v}%")
+                        ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$v}%"));
+                });
+            })
+            ->latest()
             ->paginate(10)
             ->withQueryString();
 
@@ -25,6 +32,7 @@ class OrderController extends Controller
     public function show(Order $order)
     {
         $order->load(['customer', 'items.service', 'payment', 'histories.admin', 'photos', 'promo']);
+
         return view('admin.orders.show', compact('order'));
     }
 
@@ -32,6 +40,7 @@ class OrderController extends Controller
     {
         abort_unless($order->status === 'Menunggu Verifikasi', 422);
         $this->changeStatus($order, 'Diproses');
+
         return back()->with('success', 'Pesanan diverifikasi.');
     }
 
@@ -39,6 +48,7 @@ class OrderController extends Controller
     {
         abort_unless($order->status === 'Menunggu Verifikasi', 422);
         $this->changeStatus($order, 'Ditolak');
+
         return back()->with('success', 'Pesanan ditolak.');
     }
 
@@ -50,6 +60,7 @@ class OrderController extends Controller
         if ($request->status === 'Selesai' && $order->payment) {
             $order->payment->update(['status' => 'lunas', 'paid_at' => now()]);
         }
+
         return back()->with('success', 'Status diperbarui.');
     }
 
